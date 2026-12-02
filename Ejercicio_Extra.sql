@@ -82,3 +82,32 @@ ALTER TABLE
     `product_shopping_cart` ADD CONSTRAINT `product_shopping_cart_id_product_foreign` FOREIGN KEY(`id_product`) REFERENCES `Products`(`id`);
 ALTER TABLE
     `invoice_payment` ADD CONSTRAINT `invoice_payment_id_payment_foreign` FOREIGN KEY(`id_payment`) REFERENCES `payment_methods`(`id`);
+
+
+/* Respuestas Preguntas Reflexivas:
+
+### 1. Users e historial de compras
+
+¿Cada factura debe tener relación con un usuario, o puede existir una factura sin cuenta?**
+
+R/ Puede existir una factura sin un usuario registrado, ya que el sistema permite realizar compras como invitado.
+
+¿Necesita una tabla intermedia? ¿Por qué?**
+
+R/ No, porque la relación es N:1 desde Invoices hacia Users. Un usuario puede tener múltiples facturas, pero cada factura puede estar asociada como máximo a un usuario.
+
+Ahora se relaciona mediante el ID del usuario, ¿es necesario mantener el correo del usuario como en el ejercicio anterior?**
+
+R/ Sí, porque decidimos permitir compras como invitado. En estos casos, necesitamos el correo electrónico para enviar la confirmación de compra, la factura y mantener un medio de contacto.
+
+2. Reviews
+
+¿Una reseña puede existir sin un producto o sin un usuario?**
+
+R/ No, porque cada reseña debe estar asociada a un producto existente y a un usuario registrado, lo que permite identificar su origen y contribuye a su confiabilidad.
+
+3. Payment Methods
+
+¿Cada factura debe tener exactamente un método de pago, o podría haber más de uno?**
+
+R/ Una factura puede tener más de un método de pago, ya que el comprador podría dividir el monto entre diferentes métodos. Por esta razón, se establece una relación N:N mediante una tabla intermedia que registra el monto pagado con cada método.
